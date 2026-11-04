@@ -6138,6 +6138,34 @@ For the Extended framework~\ref{extended-framework} we have to consider
     \end{enumerate}
 \end{proof}
 
+\begin{rem}[Characterization of Elements in Coproducts]
+    For any types $A$ and $B$, every element $u\colon A+B$ can be characterized as belonging to the image of either $\fun{inl}$ or $\fun{inr}$.
+
+    Formally, we define the canonical dependent function
+    \[
+        \fun{cases}_{A+B}\colon\prod_{u\colon A+B} 
+            \Bigl(
+                \sum_{a\colon A}u\eq{A+B}\fun{inl}(a)
+            \Bigr)
+            +
+            \Bigl(
+                \sum_{b\colon B}u\eq{A+B}\fun{inr}(b)
+            \Bigr)
+    \]
+    by induction on $A+B$:
+    \[
+        \fun{cases}_{A+B}(u)\defeq\fun{ind}_{A+B}\bigl(
+            D,
+            \lambda x.\,\fun{inl}(\dep{x,\fun{refl}_{\fun{inl}(x)}}),
+            \lambda y.\,\fun{inr}(\dep{y,\fun{refl}_{\fun{inr}(y)}}),
+            u
+        \bigr),
+    \]
+    where $D\colon A+B\to\univ$ denotes the target type family of the dependent product.
+    
+    This function generalizes the exhaustiveness of Booleans [cf.~\nref{lpar:exactly-two-booleans}] to arbitrary coproducts, witnessing that any element $u\colon A+B$ is propositionally equal to an explicit injection from either $A$ or $B$.
+\end{rem}
+
 \section{Equality in Natural Numbers}\label{equality-in-N}
 
 In this section we apply the Observational Framework \ref{observational-framework} to the type of natural numbers.

@@ -1394,7 +1394,7 @@
             &\equiv \fun{succ}(0+n)\\
             &\equiv \fun{succ}(n).
     \end{align*}
-    However, the equation $n \eq\N n+0$ does not hold definitionally for an arbitrary variable $n$. It is a proposition that must be proven as a theorem.
+    However, the equation $n\eq\N n+0$ does not hold definitionally for an arbitrary variable $n$. It is a proposition that must be proven as a theorem.
 
     The reason is found in the operational semantics: a \textit{machine} evaluating the expression $\Phi+0$ proceeds by pattern matching on $\Phi$ (the first argument). It checks if the \textit{head}\footnote{The word 'head' refers to the root of the Abstract Syntactic Tree (AST) of the expression.} of $\Phi$ matches the constructor $0$ or matches the constructor $\fun{succ}$.
 
@@ -1926,8 +1926,8 @@ In particular, if $b\equiv a$, then $\fun{refl}_a\colon a\eq Ab$.
 
     \begin{proof} We proceed by induction on $n$.
     \begin{itemize}
-        \item \textbf{Base case ($n\defeq0$):} We must show $0 \eq\N 0 + 0$. Since $0+0\equiv0$, this holds by reflexivity.
-        \item \textbf{Inductive step:} We assume the hypothesis $h\colon n \eq\N n+0$ and must show $\fun{succ}(n) \eq\N \fun{succ}(n)+0$.
+        \item \textbf{Base case ($n\defeq0$):} We must show $0\eq\N0+0$. Since $0+0\equiv0$, this holds by reflexivity.
+        \item \textbf{Inductive step:} We assume the hypothesis $h\colon n\eq\N n+0$ and must show $\fun{succ}(n)\eq\N\fun{succ}(n)+0$.
         By the computation rules, the \rhs\ reduces: $\fun{succ}(n)+0 \equiv \fun{succ}(n+0)$.
         Thus, the goal becomes $\fun{succ}(n) \eq\N \fun{succ}(n+0)$.
 
@@ -1949,16 +1949,19 @@ In particular, if $b\equiv a$, then $\fun{refl}_a\colon a\eq Ab$.
 \begin{lpar}{Associativity of addition.}\label{lpar:associativity-of-addition}
     Proving the associativity of the addition of natural numbers entails defining a function
     \[
-        \fun{assoc}\colon\prod_{i,j,k\colon\N}i+(j+k)\eq\N(i+j)+k.
+        \fun{assoc}\colon\prod_{i,j,k\colon\N}
+            i+(j+k)\eq\N(i+j)+k.
     \]
     We proceed by induction on $i$. The type family $C\colon\N\to\univ$ is given by:
     \[
-        C(i) \defeq \prod_{j,k\colon\N} i+(j+k)\eq\N(i+j)+k.
+        C(i)\defeq\prod_{j,k\colon\N}
+            i+(j+k)\eq\N(i+j)+k.
     \]
     To define the function $\fun{assoc} \defeq \fun{ind}_\N(C, c_0, c_s)$, we need to specify:
     \begin{align*}
         c_0 &\colon C(0),\\
-        c_s &\colon \prod_{i\colon\N} C(i) \to C(\fun{succ}(i)).
+        c_s &\colon\prod_{i\colon\N}
+            C(i)\to C(\fun{succ}(i)).
     \end{align*}
     For the base case $c_0$, we need a witness of $0+(j+k)\eq\N(0+j)+k$. From the definition of addition we know that $0+n \equiv n$. Therefore, the equality reduces to $j+k\eq\N j+k$, and we can define the witness by reflexivity:
     \[
@@ -1974,9 +1977,9 @@ In particular, if $b\equiv a$, then $\fun{refl}_a\colon a\eq Ab$.
     Computing the goal, we obtain
     \begin{align*}
         \fun{succ}(i)+(j+k) &\equiv \fun{succ}(i+(j+k))\\
-            &\eq\N \fun{succ}((i+j)+k) && \text{; by $h(j,k)$ + congruence}\\
-            &\equiv \fun{succ}(i+j)+k\\
-            &\equiv (\fun{succ}(i)+j)+k.
+            &\eq\N\fun{succ}((i+j)+k) && \text{; by $h(j,k)$ + congruence}\\
+            &\equiv\fun{succ}(i+j)+k\\
+            &\equiv(\fun{succ}(i)+j)+k.
     \end{align*}
     The equality in the second line is justified by applying the function $\fun{succ}$ to the path provided by the hypothesis $h(j,k)$. This relies on the \textit{principle of congruence} ($\fun{ap}$), which we prove in Exercise~\ref{exr:ap-application}. Thus, the expression for $c_s$ is
     \[
@@ -2020,7 +2023,7 @@ In particular, if $b\equiv a$, then $\fun{refl}_a\colon a\eq Ab$.
     \begin{proof}
         Fix $m\colon\N$. We have to define a function of type
         \[
-            \prod_{n\colon\N}(\fun{succ}(n)\eq\N\fun{succ}(m)) \to (n\eq\N m).
+            \prod_{n\colon\N}(\fun{succ}(n)\eq\N\fun{succ}(m))\to(n\eq\N m).
         \]
         This is accomplished by applying the congruence principle $\fun{ap}_{\fun{pred}}$ to every given path, namely
         \[
@@ -2053,7 +2056,7 @@ In particular, if $b\equiv a$, then $\fun{refl}_a\colon a\eq Ab$.
     \end{lem}
     \begin{proof} (Sketch)
         \begin{enumerate}[a)]
-            \item Take $k \defeq n$. By the definition of addition (see \nref{lpar:natural-addition}), we have the definitional equality $0+n \equiv n$. Thus, $\fun{refl}_n$ has type $0+n \eq\N n$. The proof term is $\dep{n,\fun{refl}_n}$.
+            \item Take $k \defeq n$. By the definition of addition (see \nref{lpar:natural-addition}), we have the definitional equality $0+n \equiv n$. Thus, $\fun{refl}_n$ has type $0+n\eq\N n$. The proof term is $\dep{n,\fun{refl}_n}$.
 
             \item This relies on the equality $\fun{succ}(n)\eq\N n+1$, which can be proved by induction following a similar approach to the one we sketched in \nref{lpar:additive-identity} for proving $n+0\eq\N n$ .
 
