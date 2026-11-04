@@ -1124,11 +1124,11 @@ In the case of non-dependent mere proposition families, we have the recursion pr
             (n<m)+(m\le n).
         \]
 
-        \item If\/ $P\colon\N\to\univ$ is a family of decidable types, then for any\/ $n\colon\N$, the bounded dependent types
+        \item For any natural number\/ $n\colon\N$, if\/ $P\colon\fun{Fin}(n)\to\univ$ is a family of decidable types, then the dependent types
         \[
-            \sum_{m\le n}P(m)
+            \sum_{x\colon\fun{Fin}(n)}P(x)
             \quad\text{and}\quad
-            \prod_{m\le n}P(m)
+            \prod_{x\colon\fun{Fin}(n)}P(x)
         \]
         are decidable.
         
@@ -1234,25 +1234,49 @@ In the case of non-dependent mere proposition families, we have the recursion pr
 
         \item We proceed by induction on $n\colon\N$.
 
-        \textsc{Base Case: $n\equiv0$.} Both the bounded sum and the bounded product are equivalent to $P(0)$, which is decidable by hypothesis.
-        
-        \textsc{Inductive Step: $n\mapsto\fun{succ}(n)$.} Assume $\sum_{m\le n}P(m)$ and $\prod_{m\le n}P(m)$ are decidable. The equivalence
+        \textsc{Base Case: $n\equiv0$.} In this case $\fun{Fin}(n)\equiv\fun0$. Hence, the $\Sigma$-type reduces to
         \[
-            (m\le\fun{succ}(n))
-                \simeq(m\le n)+(m\eq\N\fun{succ}(n))
+            \sum_{x\colon\fun0}P(x),
         \]
-        implies that
+        which is decidable because its negation is inhabited by the first projection $\pi_1$, which defines a map to $\fun0$.
+
+        The $\Pi$-type is decidable because it is equivalent to $\fun1$, since its unique inhabitant is $\fun{ind}_{\fun0}(P)$.
+        
+        \textsc{Inductive Step: $n\mapsto\fun{succ}(n)$.} Assume that
+        \[
+            \sum_{x\colon\fun{Fin}(n)}Q(x)
+            \quad\text{and}\quad
+            \prod_{x\colon\fun{Fin}(n)}Q(x)
+        \]
+        are decidable for any decidable type family $Q\colon\fun{Fin}(n)\to\univ$.
+        
+        Suppose that $P\colon\fun{Fin}(\fun{succ}(n))\to\univ$ is a decidable type family. Using that $\fun{Fin}(\fun{succ}(n))\equiv\fun{Fin}(n)+\fun1$, we deduce for the $\Sigma$-type that
         \begin{align*}
-            \sum_{m\le\fun{succ}(n)}P(m)
-                &\simeq
-                \Bigl(\sum_{m\le n}P(m)\Bigr)
-                +P(\fun{succ}(n)),\\
-            \prod_{m\le\fun{succ}(n)}P(m)
-                &\simeq
-                \Bigl(\prod_{m\le n}P(m)\Bigr)
-                \times P(\fun{succ}(n)).
+            \sum_{y\colon\fun{Fin}(n)+\fun1}P(y)
+                &\simeq\Bigl(
+                    \sum_{x\colon\fun{Fin}(n)}
+                        P(\fun{inl}(x))
+                \Bigr)
+                +
+                P(\fun{inr}(\fstar))\\
+            \dep{\fun{inl}(x),u}
+                &\mapsto\fun{inl}(\dep{x,u})\\
+            \dep{\fun{inr}(\fstar),v}
+                &\mapsto\fun{inr}(v).
         \end{align*}
-        Thus, as the coproduct and the cartesian product of two decidable types are decidable by Proposition~\ref{prop:decidability-of-types}, the result follows from the inductive hypothesis and the decidability of $P(\fun{succ}(n))$.
+        Similarly, for the $\Pi$-type, the dependent product over a coproduct splits into a cartesian product:
+        \begin{align*}
+            \prod_{y\colon\fun{Fin}(n)+\fun1}P(y)
+                &\simeq\Bigl(
+                    \prod_{x\colon\fun{Fin}(n)}
+                        P(\fun{inl}(x))
+                \Bigr)
+                \times
+                P(\fun{inr}(\fstar))\\
+            f
+                &\mapsto\dep{f\circ\fun{inl},f(\fun{inr}(\fstar))}.
+        \end{align*}
+        By setting $Q(x)\defeq P(\fun{inl}(x))$, which is a decidable type family over $\fun{Fin}(n)$, the inductive hypothesis guarantees that both the bounded $\Sigma$-type and the bounded $\Pi$-type over $\fun{Fin}(n)$ are decidable. The decidability of $P(\fun{inr}(\fstar))$ is given by the premise. Thus, as the coproduct and the cartesian product of two decidable types are decidable by Proposition~\ref{prop:decidability-of-types}, the result follows.
 
         \item By definition, $k \mid n$ is a mere proposition. To show it is decidable, we proceed by induction on $k$.
         
@@ -1289,6 +1313,53 @@ In the case of non-dependent mere proposition families, we have the recursion pr
     \end{enumerate}
 \end{proof}
 
+Part e) of the proposition can be better stated with the following
+
+\begin{defn}\label{defn:emb}
+    Let $k\colon\N$. The \textsl{canonical embedding} function
+    \[
+        \fun{emb}_k\colon\fun{Fin}(k)\to\N
+    \]
+    is defined by induction on $k$:
+    \begin{itemize}
+        \item Base case $k\equiv0$: Since $\fun{Fin}(0)\equiv\fun0$ we define $\fun{emb}_0\defeq\fun{rec}_{\fun0}(\N)$.
+        
+        \item Inductive step $k\equiv\fun{succ}(j)$: Since $\fun{Fin}(\fun{succ}(j))\equiv\fun{Fin}(j)+\fun1$, we define the function by pattern matching:
+        \begin{align*}
+            \fun{emb}_{\fun{succ}(j)}(\fun{inl}(x))
+                &\defeq \fun{emb}_j(x),\\
+            \fun{emb}_{\fun{succ}(j)}(\fun{inr}(\fstar))
+                &\defeq k.
+        \end{align*}
+    \end{itemize}
+\end{defn}
+
+\begin{cor}\label{cor:decidable-bounded-types}
+    Let\/ $P\colon\N\to\univ$ be a family of decidable types. For any natural number\/ $n\colon\N$, the dependent types
+    \[
+        \sum_{x\colon\fun{Fin}(n)}P(\fun{emb}_n(x))
+        \quad\text{and}\quad
+        \prod_{x\colon\fun{Fin}(n)}P(\fun{emb}_n(x))
+    \]
+    are decidable.
+\end{cor}
+
+\begin{proof}
+    Define a new type family $Q\colon\fun{Fin}(n)\to\univ$ by
+    \[
+        Q(x)\defeq P(\fun{emb}_n(x)).
+    \]
+    Since $P(m)$ is decidable for every $m\colon\N$, the type $Q(x)$ is decidable for every $x\colon\fun{Fin}(n)$.
+
+    By part e) of Proposition~\ref{prop:decidability-of-equality-on-N}, bounded dependent types over $\fun{Fin}(n)$ associated with any decidable family are decidable. Substituting $Q$ into that result shows the decidability of the types
+    \[
+        \sum_{x\colon\fun{Fin}(n)}Q(x)
+        \quad\text{and}\quad
+        \prod_{x\colon\fun{Fin}(n)}Q(x),
+    \]
+    which are definitionally equal to the desired ones.
+    
+\end{proof}
 
 \section{Contractibility}
 
