@@ -947,6 +947,40 @@
     The first requirement is covered by part~f) of said theorem. The second by Corollary~\ref{cor:isequiv(f)-is-set}.
 \end{proof}
 
+
+\begin{prop}\label{prop:strict-inequality}
+    Given two natural numbers\/ $n,m\colon\N$, there is an equivalence
+    \[
+        (n<m)\simeq\sum_{k\colon\N}n+\fun{succ}(k)\eq\N m.
+    \]
+\end{prop}
+
+\begin{proof}
+    Recall that the \lhs is defined in \nref{lpar:order-in-N} as
+    \[
+        (n<m)\defeq
+            \Bigl(
+                \explain[n\le m]{
+                    \sum_{k\colon\N}n+k\eq\N m
+                }
+            \Bigr)
+            \times
+            \neg(n\eq\N m).
+    \]
+    Fix $(\dep{k,e},\zeta)$ in the \lhs. Since equality on $\N$ is decidable and $n+0\eq\N n$, the negation $\zeta$ implies $\neg(k\eq\N0)$. Therefore, by Lemma~\ref{lem:order-in-N}~h), $k\eq\N\fun{succ}(h)$ for $h\defeq\fun{pred}(k)$. Thus, $\dep{h,e}$ inhabits the \rhs, and we obtain the forward map 
+    \[
+        f((\dep{k,e},\zeta))\defeq\dep{\fun{pred}(k),e}.
+    \]
+    For the backward map, we define
+    \[
+        g(\dep{h,e})\defeq(\dep{\fun{succ}(h),e},\zeta),
+    \]
+    where the negation $\zeta\colon\neg(n\eq\N m)$ is established by contradiction. Assuming a path $p\colon n\eq\N m$, transporting $e$ along $p^{-1}$ yields $n+\fun{succ}(h)\eq\N n$. By Lemma~\ref{lem:order-in-N}~i), this implies $\fun{succ}(h)\eq\N0$, which contradicts Lemma~\ref{lem:succ-ne-0}. 
+    
+    Because both the \lhs and the \rhs are mere propositions, the conclusion is a direct consequence of Lemma~\ref{lem:mere-proposition-equivalence}.
+\end{proof}
+
+
 \begin{prop}\fe\label{prop:qinv-is-a-set}
     Let\/ $A$ and\/ $B$ be sets, and let\/ $f\colon A\to B$ be a function. Then the type\/ $\fun{qinv}(f)$ is a set.
 \end{prop}
@@ -965,7 +999,7 @@
         f\circ g\sim\id_B
             \equiv\prod_{y\colon B}f(g(y))\eq By.
     \]
-    Because $B$ is a set, given $y\colon B$, the identity type $f(g(y)) \eq{B} y$ is a mere proposition by Remark~\ref{rem:ids-in-a-set-are-mere-propositions}. By part a) of Theorem~\ref{thm:mere-propositions}, a dependent product of mere propositions is a mere proposition, hence, a set. Thus, $f\circ g \sim \id_B$ is a set.
+    Because $B$ is a set, given $y\colon B$, the identity type $f(g(y)) \eq{B} y$ is a mere proposition by Remark~\ref{rem:ids-in-a-set-are-mere-propositions}. By part a) of Theorem~\ref{thm:mere-propositions}, a dependent product of mere propositions is a mere proposition, hence a set. Thus, $f\circ g \sim \id_B$ is a set.
 
     By symmetry, the second factor
     \[
@@ -1108,7 +1142,7 @@ In the case of non-dependent mere proposition families, we have the recursion pr
         Therefore, we can define the mapping for this branch as $u\mapsto\fun{inr}(\tilde u)$.
 \end{proof}
 
-\begin{prop}\label{prop:decidability-of-equality-on-N}${}$
+\begin{prop}\label{prop:decidability-of-equality-on-N}\ 
     \begin{enumerate}[a), font=\upshape]
         \item Equality on\/ $\N$ is decidable; that is, given\/ $n,m\colon\N$, we have 
         \[
@@ -1313,7 +1347,23 @@ In the case of non-dependent mere proposition families, we have the recursion pr
     \end{enumerate}
 \end{proof}
 
-Part e) of the proposition can be better stated with the following
+\begin{rem}
+    Regarding part e) of the proposition note that, given a decidable type $A\colon\univ$ and a decidable type family $B\colon A\to\univ$, the dependent sum $\sum_{a\colon A}B(a)$ is not decidable in general. Here is the reason:
+    \begin{itemize}
+        \item If $\zeta\colon\neg A$, then $\lambda\dep{a,b}.\,\zeta(a)$ inhabits $\neg\sum_{a\colon A}B(a)$.
+
+        \item If $a_0\colon A$, we can decide $B(a_0)$:
+        \begin{itemize}
+            \item If $b_0\colon B(a_0)$, then $\dep{a_0,b_0}$ inhabits $\sum_{a\colon A}B(a)$.
+
+            \item If $\eta\colon\neg B(a_0)$, the argument stalls: ruling out $B(a_0)$ for a single witness $a_0\colon A$ does not exclude the existence of another element $a\colon A$ for which $B(a)$ is inhabited.
+        \end{itemize}
+    \end{itemize}
+    For instance, $A\defeq\N$ is trivially decidable (it is inhabited by $0\colon\N$), yet deciding $\sum_{n\colon\N}B(n)$ for an arbitrary decidable family $B\colon\N\to\univ$ is not constructively provable.
+\end{rem}
+
+Additionally part e) can be better stated with the following
+
 
 \begin{defn}\label{defn:emb}
     Let $k\colon\N$. The \textsl{canonical embedding} function
@@ -1358,8 +1408,8 @@ Part e) of the proposition can be better stated with the following
         \prod_{x\colon\fun{Fin}(n)}Q(x),
     \]
     which are definitionally equal to the desired ones.
-    
 \end{proof}
+
 
 \section{Contractibility}
 

@@ -1569,7 +1569,8 @@ Let\/ $f\colon A\to B$. Then:
 \begin{defn}\label{defn:equivalence}
     An \textsl{equivalence} from $A$ to $B$ is a function $f\colon A\to B$ together with an inhabitant of $\fun{isequiv}(f)$, i.e., a proof that it is an equivalence. We write $A\simeq B$ for the type of equivalences from $A$ to $B$, i.e., the type
     \[
-        A\simeq B\defeq\!\!\!\sum_{f\colon A\to B}\fun{isequiv}(f).
+        A\simeq B\defeq\!\!\!\sum_{f\colon A\to B}
+            \fun{isequiv}(f).
     \]
 \end{defn}
 
