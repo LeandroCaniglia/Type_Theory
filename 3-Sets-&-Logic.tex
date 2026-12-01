@@ -1410,6 +1410,30 @@ Additionally part e) can be better stated with the following
     which are definitionally equal to the desired ones.
 \end{proof}
 
+\begin{cor}\label{cor:decidable-sigma}
+    Let $A\colon\univ$ be a decidable mere proposition and $B\colon A\to\univ$ a decidable type family. Then the dependent sum
+    \[
+        \sum_{a\colon A}B(a)
+    \]
+    is decidable.
+\end{cor}
+
+\begin{proof}
+    Given a natural number $n\colon\N$ and an equivalence $f\colon\fun{Fin}(n)\simeq A$, reindexing yields an equivalence
+    \[
+        \sum_{x\colon\fun{Fin}(n)}B(f(x))
+        \simeq
+        \sum_{a\colon A}B(a).
+    \]
+    Because $B\circ f\colon\fun{Fin}(n)\to\univ$ is decidable whenever $B$ is, Proposition~\ref{prop:decidability-of-equality-on-N}~e) and the preservation of decidability under equivalence show that it suffices to construct $n\colon\N$ together with an equivalence $A\simeq\fun{Fin}(n)$.
+
+    Let $d_A\colon A+\neg A$ be the given decidability witness. Splitting on $d_A$:
+    \begin{itemize}
+        \item If $d_A$ yields $a_0\colon A$, then $A$ is an inhabited mere proposition and therefore contractible. Hence $A\simeq\fun1\simeq\fun0+\fun1\equiv\fun{Fin}(1)$.
+
+        \item If $d_A$ yields $\zeta\colon\neg A$, then $\zeta\colon A\to\fun0$ is an equivalence (with quasi-inverse $\fun{rec}_{\fun0}(A)$), giving $A\simeq\fun0\equiv\fun{Fin}(0)$.
+    \end{itemize}
+\end{proof}
 
 \section{Contractibility}
 
