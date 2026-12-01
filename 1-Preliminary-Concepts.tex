@@ -2013,7 +2013,9 @@ In particular, if $b\equiv a$, then $\fun{refl}_a\colon a\eq Ab$.
         \[
             \fun{transport}^P(p^{-1})\colon P(0)\to P(\fun{succ}(n)).
         \]
-        The definition of $P$ implies that the desired map is $(n,p)\mapsto\fun{subst_P}(p^{-1})(\fstar)$.
+        The definition of $P$ implies that the desired map is $(n,p)\mapsto\fun{transport}^P(p^{-1})(\fstar)$.
+        %
+        
     \end{proof}
 
     \begin{lem}
@@ -2052,6 +2054,7 @@ In particular, if $b\equiv a$, then $\fun{refl}_a\colon a\eq Ab$.
             \item $n\le m$ or\/ $m\le n$
             \item $n<0$ does not hold
             \item $\neg(n\eq\N0)$ implies\/ $n\eq\N\fun{succ}(\fun{pred}(n))$
+            \item $n+k\eq\N n$ implies $k\eq\N0$.
         \end{enumerate}        
     \end{lem}
     \begin{proof} (Sketch)
@@ -2136,7 +2139,10 @@ In particular, if $b\equiv a$, then $\fun{refl}_a\colon a\eq Ab$.
             \[
                 \fun{succ}(n)\eq\N\fun{succ}(n),
             \]
-            which is trivially inhabited by $\fun{refl}_{\fun{succ}(n)}$, regardless of~$u$ and the inductive hypothesis.\qedhere
+            which is trivially inhabited by $\fun{refl}_{\fun{succ}(n)}$, regardless of~$u$ and the inductive hypothesis.
+            
+            \item See the proof of part~d).
+
         \end{enumerate}
     \end{proof}
 \end{lpar}
