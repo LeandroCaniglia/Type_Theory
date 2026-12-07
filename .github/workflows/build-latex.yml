@@ -1,3 +1,4 @@
+
 name: Build LaTeX Document
 
 on:
@@ -6,17 +7,22 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: build-type-theory-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build_latex:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - name: Set up Git repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Compile LaTeX document
-        uses: xu-cheng/latex-action@v3
+        uses: xu-cheng/latex-action@v4
         with:
           root_file: 0-Type-Theory.tex
 
@@ -27,9 +33,12 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view latest >/dev/null 2>&1; then
-            gh release upload latest Type_Theory.pdf --clobber
-            gh release edit latest --notes "Automatically compiled from commit ${GITHUB_SHA::7}."
+          release_tag=$(gh release view --json tagName --jq '.tagName' 2>/dev/null || true)
+
+          if [ -n "$release_tag" ]; then
+            gh release upload "$release_tag" Type_Theory.pdf --clobber
+            gh release edit "$release_tag" \
+              --notes "Automatically compiled from commit ${GITHUB_SHA::7}."
           else
             gh release create latest Type_Theory.pdf \
               --title "Latest Compiled PDF" \
