@@ -6,7 +6,7 @@
 # Homotopy Type Theory
 ### A Detailed Exposition of the HoTT Book
 
-[Read the compiled PDF](https://github.com/LeandroCaniglia/Type_Theory/blob/main/Type_Theory.pdf) | [Reflections on a Journey Through HoTT](https://leandrocaniglia.github.io/hott-notes)
+[Read the compiled PDF](https://github.com/LeandroCaniglia/Type_Theory/releases/tag/latest) | [Reflections on a Journey Through HoTT](https://leandrocaniglia.github.io/hott-notes)
 
 ---
 
